@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Database: start (Docker)", "type": "shell", "command": "docker start gamchy-pg || docker run -d --name gamchy-pg --restart unless-stopped -e POSTGRES_USER=gamchy -e POSTGRES_PASSWORD=gamchy_dev_pw -e POSTGRES_DB=gamchy_dev -p 127.0.0.1:5434:5432 -v gamchy-pgdata:/var/lib/postgresql/data postgres:16", "problemMatcher": [] },
+    { "label": "Backend: install", "type": "shell", "command": "npm install", "options": { "cwd": "${workspaceFolder}/backend" }, "problemMatcher": [] },
+    { "label": "Backend: type-check", "type": "shell", "command": "npx tsc --noEmit -p tsconfig.json", "options": { "cwd": "${workspaceFolder}/backend" }, "group": "build", "problemMatcher": ["$tsc"] },
+    { "label": "Backend: test", "type": "shell", "command": "npx vitest run", "options": { "cwd": "${workspaceFolder}/backend" }, "group": "test", "problemMatcher": [] },
+    { "label": "Database: migrate", "type": "shell", "command": "npm run migrate", "options": { "cwd": "${workspaceFolder}/backend" }, "problemMatcher": [] },
+    { "label": "Dashboard: dev", "type": "shell", "command": "npm run dev", "options": { "cwd": "${workspaceFolder}/dashboard" }, "isBackground": true, "problemMatcher": [] },
+    { "label": "Dashboard: build", "type": "shell", "command": "npm run build", "options": { "cwd": "${workspaceFolder}/dashboard" }, "group": "build", "problemMatcher": ["$tsc"] },
+    { "label": "Mobile: start (Expo)", "type": "shell", "command": "npx expo start", "options": { "cwd": "${workspaceFolder}/mobile" }, "isBackground": true, "problemMatcher": [] },
+    { "label": "Mobile: type-check", "type": "shell", "command": "npx tsc --noEmit", "options": { "cwd": "${workspaceFolder}/mobile" }, "group": "build", "problemMatcher": ["$tsc"] }
+  ]
+}

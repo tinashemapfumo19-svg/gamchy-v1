@@ -1,0 +1,29 @@
+# /etc/caddy/Caddyfile — Caddy obtains and renews TLS certificates automatically.
+# Replace the two hostnames with real DNS names pointing at this VPS.
+
+api.gamchy.example {
+	encode gzip
+	# WebSocket upgrades on /ws are proxied transparently.
+	reverse_proxy 127.0.0.1:3000
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	log {
+		output file /var/log/caddy/api.log
+	}
+}
+
+admin.gamchy.example {
+	encode gzip
+	root * /opt/gamchy/dashboard
+	try_files {path} /index.html
+	file_server
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Content-Security-Policy "default-src 'self'; connect-src 'self' https://api.gamchy.example wss://api.gamchy.example; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}

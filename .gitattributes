@@ -1,0 +1,5 @@
+# Scripts and server configs run on Linux: always LF.
+*.sh        text eol=lf
+Caddyfile   text eol=lf
+*.service   text eol=lf
+*.env.example text eol=lf

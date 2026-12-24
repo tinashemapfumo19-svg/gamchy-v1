@@ -1,0 +1,29 @@
+# /etc/systemd/system/gamchy-api.service
+[Unit]
+Description=Gamchy API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gamchy
+Group=gamchy
+WorkingDirectory=/opt/gamchy/backend
+# Secrets live only in this root-owned file (chmod 600). systemd reads it as root before dropping privileges.
+EnvironmentFile=/etc/gamchy/api.env
+ExecStart=/usr/bin/node dist/server.js
+Restart=always
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/gamchy/backend
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
